@@ -1,6 +1,6 @@
 import openpyxl as x,json
 from pathlib import Path
-base=Path('../2027年FCST/26-12月-27-6月FCST预估')
+base=Path('../2027年FCST/1月/26-12月-27-6月FCST预估')
 m={};ids={}
 for p in base.glob('*-FCST预估.xlsx'):
  w=x.load_workbook(p,read_only=True,data_only=True)

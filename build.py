@@ -9,7 +9,7 @@ def put(m,s,c,b,col,size,vals,date):
  assert catalog.setdefault(c,[b,col,size])==[b,col,size],c
  data[key]=[m,s,c,b,col,size,*vals,date]
 for f,ss in [('抖音三店',shops[:3]),('视频号',shops[3:])]:
- w=openpyxl.load_workbook('../2027年FCST/26-12月-27-6月FCST预估/'+f+'-FCST预估.xlsx',read_only=True,data_only=True)
+ w=openpyxl.load_workbook('../2027年FCST/1月/26-12月-27-6月FCST预估/'+f+'-FCST预估.xlsx',read_only=True,data_only=True)
  for s in ss:
   h,n,*rows=w[s+'FCST'].values
   for j in [*range(7,25),43,44,45,46,*range(53,61)]:
@@ -31,7 +31,7 @@ for f,ss in [('抖音三店',shops[:3]),('视频号',shops[3:])]:
 from collections import defaultdict
 from decimal import Decimal
 from datetime import date,timedelta
-root=Path('../2027年FCST')
+root=Path('../2027年FCST/1月')
 shops+=['小红书','抖音达播']
 for s,tab,j in [('小红书','小红书-总',55),('抖音达播','抖音达人',51)]:
  path=max((root/'小红书&达播').glob(s+'-产品FCST-*.xlsx'),key=lambda p:p.stat().st_mtime_ns)
@@ -84,32 +84,72 @@ for path in sorted(Path('月度更新').glob('*.xlsx'),key=lambda p:(p.stat().st
   assert abs(amount-control[key])<Decimal('0.01'),(path,key,amount,control[key])
   audit.append([*key,path.name,len(L),sum(t[3] for t in L),amount,'覆盖' if key in daily else '新增'])
   daily[key]=L
+# Existing daily exports and the November bridge take precedence over this backfill.
+source=Path('../2026年FCST/12月FCST/2025年1月-2026年11月16日单日货品汇总表，抖音+视频号+小红书.xlsx')
+w=openpyxl.load_workbook(source,read_only=True,data_only=True)
+raw=iter(w['Sheet1'].values)
+header=next(raw)
+assert [header[i] for i in (1,2,7,18,28,20,27,15,17,25)]==['日期','店铺','货品编号','实际销售量','实际销售额','发货总金额','分摊退款金额','发货总量','退货总量','退货总金额']
+previous=set(daily)
+extra=defaultdict(list)
+skip=defaultdict(int)
+for r in raw:
+ if r[2]=='NA' and r[1]=='NA':continue
+ d=str(r[1])[:10]
+ assert '2025-01-01'<=d<='2026-11-16' and r[7]
+ key=shop(r[2]),d
+ if key in previous:
+  skip[key]+=1
+  continue
+ extra[key].append((r[7],r[9],r[11],r[18],r[28],r[4],r[20],r[27],r[15],r[17],r[25]))
+w.close()
+assert previous.isdisjoint(extra)
+daily.update(extra)
+print('历史新增',len(extra),sum(map(len,extra.values())),'跳过',len(skip),sum(skip.values()))
+audit_by_day={tuple(r[:2]):r for r in audit}
+for key in sorted(set(extra)|set(skip)):
+ if key in audit_by_day:
+  audit_by_day[key][-1]+='，忽略附件重叠行 '+str(skip[key])
+  continue
+ L=daily[key]
+ audit.append([*key,source.name if key in extra else '保留原分日记录',len(L),sum(t[3] for t in L),sum(Decimal(str(t[4])) for t in L),'补录' if key in extra else '忽略附件重叠行 '+str(skip[key])])
+coverage={}
+logistics=defaultdict(lambda:[Decimal(0)]*5)
+
+
 # Normalize historical codes only when the store's forecast uses the successor.
 plan=set(data)
 monthly=defaultdict(lambda:defaultdict(lambda:[0,Decimal(0)]))
 days=defaultdict(set)
-for (s,d),L in sorted(daily.items(),reverse=True):
+for (s,d),L in sorted(daily.items(),key=lambda pair:(pair[0] in previous,pair[0]),reverse=True):
  m=d[:7];days[m,s].add(d)
- for c,b,spec,u,y,sku in L:
+ for c,b,spec,u,y,sku,*other in L:
   c=str(c).strip()
   if (m,s,c) not in plan and (m,s,alias.get(c)) in plan:c=alias[c]
+  for j,n in enumerate(other):logistics[m,s,c][j]+=Decimal(str(n))
   col,_,size=str(spec or '').partition(' / ')
   catalog.setdefault(c,[str(b or '未分类'),col,size])
   t=monthly[m,s][c];t[0]+=u;t[1]+=Decimal(str(y))
 for (m,s),ds in days.items():
  last=max(ds)
  start=date.fromisoformat(m+'-01')
- assert len(ds)==(date.fromisoformat(last)-start).days+1,(s,m,'日期不连续',min(ds),last,len(ds))
+ coverage[m+'|'+s]=len(ds)
+ if m<'2026-11':
+  last=m+'-'+str(calendar.monthrange(start.year,start.month)[1])
+ else:assert len(ds)==(date.fromisoformat(last)-start).days+1,(s,m,'日期不连续',min(ds),last,len(ds))
  totals=monthly[m,s]
  for c in totals:
   if (m,s,c) not in data:put(m,s,c,*catalog[c],[None]*10,'')
  for r in data.values():
   if r[:2]==[m,s]:
    u,y=totals.get(r[2],(0,0))
-   r[8:17]=[u,float(y)]+[None]*6+[last]
+   fields=[None]*5
+   if m<'2026-11' and all((s,d) in extra for d in ds):
+    fields=list(map(float,logistics[m,s,r[2]]))
+   r[8:17]=[u,float(y),*fields,None,last]
  print(m,s,last,len(ds),sum(t[0] for t in totals.values()),sum(t[1] for t in totals.values()))
 with open('分日对账.csv','w',encoding='utf-8-sig',newline='') as out:
- wr=csv.writer(out);wr.writerow('店铺 日期 来源 明细行数 净销售件数 净销售额 处理'.split());wr.writerows(audit)
+ wr=csv.writer(out);wr.writerow('店铺 日期 来源 明细行数 净销售件数 净销售额 处理'.split());wr.writerows(sorted(audit,key=lambda r:(r[1],r[0])))
 
 
 headers='月份 店铺 货品编码 系列 颜色 尺寸 FCST销量 FCST销售额 实际销量 实际销售额 发货销售额 退款金额 发货量 退货量 退货金额 退货销售额 截止日期'.split()
@@ -143,7 +183,7 @@ for m in sorted(set(r[0] for r in data.values())):
  print(m,[round(sum(r[k] or 0 for r in data.values() if r[0]==m),2) for k in range(6,10)])
 html=Path('view.html').read_text(encoding='utf-8-sig')
 outpath=Path('index.html')
-outpath.write_text(html.replace('/*DATA*/',json.dumps(list(data.values()),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')),encoding='utf8')
+outpath.write_text(html.replace('/*COVERAGE*/',json.dumps(coverage,ensure_ascii=False)).replace('/*DATA*/',json.dumps(list(data.values()),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')),encoding='utf8')
 
 
 if Path('github').is_dir():
