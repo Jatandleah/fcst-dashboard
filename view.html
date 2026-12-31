@@ -1,52 +1,60 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FCST 渠道看板</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162d43;font:14px "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1580px;margin:auto;padding:24px 3%}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e42;color:white;padding:22px 3%}header b{letter-spacing:2px;color:#66e1c7}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0}small,.muted,summary{color:#587086;font-size:13px}header small{color:#c1d4df}button,input,select{border:1px solid #d6e1e8;padding:9px 13px;background:white;color:inherit;border-radius:7px;font:inherit;max-width:100%}button,select,summary,th{cursor:pointer}button:hover,select:hover{border-color:#119681}button.on{background:#086e65;color:white;border-color:#086e65}.push{margin-left:auto}section,article,details{background:white;border:1px solid #e0e8ee;border-radius:13px;padding:18px;min-width:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.pair{grid-template-columns:1.25fr 1fr}strong{display:block;font-size:clamp(23px,2vw,32px);margin:8px 0}article:first-child{background:#123c50;color:white}article:first-child small{color:#d1e6eb}.green{color:#00786d}.red{color:#bd502c}.chart{display:flex;gap:3px;height:204px;margin-top:15px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:6px 0;border-color:transparent;font-size:12px;min-width:0}.bar.active{background:#edf6f7}.bar div{display:flex;height:136px;align-items:end;width:70%;justify-content:center;gap:2px;margin:5px 0}.bar i{width:34%;background:#97b4cc;border-radius:4px 4px 0 0}.bar i+i{background:#099584}.line{display:grid;grid-template-columns:60px 1fr 87px 72px;gap:8px;align-items:center;margin:13px 0}.line button{padding:5px}.rail{background:#edf2f5;height:9px;border-radius:6px}.rail div{background:#26788c;height:100%;border-radius:6px}.line span{text-align:right}.note{padding:12px 15px;background:#e1efef;border-radius:8px;line-height:1.7}.scroll{overflow:auto;max-height:550px;margin-top:15px}table{border-spacing:0;white-space:nowrap;text-align:right;font-size:13px;width:100%}td,th{padding:12px;border-bottom:1px solid #e8eef2}th{position:sticky;top:0;background:#edf3f7;z-index:2}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:white;max-width:340px;white-space:normal;overflow-wrap:anywhere;min-width:170px}th:first-child{background:#edf3f7;z-index:3}tr:hover td{background:#f1faf9}.link{padding:0;color:#006c66;border:0;background:none;text-align:left;font-weight:bold}details{margin-top:16px;line-height:2}#status{color:#097568;font-weight:bold}#tip{margin-top:12px} @media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.push{margin-left:0}}@media(max-width:580px){section,article{padding:10px}.grid{gap:7px}strong{font-size:20px}.bar{font-size:10px}.line{gap:4px}td:first-child,th:first-child{min-width:128px;max-width:146px}}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162d43;font:14px "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1580px;margin:auto;padding:24px 3%}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e42;color:white;padding:22px 3%}header b{letter-spacing:2px;color:#66e1c7}h1{font-size:22px;margin:0}h2{font-size:16px;margin:0}small,.muted,summary{color:#587086;font-size:13px}header small{color:#c1d4df}button,input,select{border:1px solid #d6e1e8;padding:9px 13px;background:white;color:inherit;border-radius:7px;font:inherit;max-width:100%}button,select,summary,th{cursor:pointer}button:hover,select:hover{border-color:#119681}button.on{background:#086e65;color:white;border-color:#086e65}.push{margin-left:auto}section,article,details{background:white;border:1px solid #e0e8ee;border-radius:13px;padding:18px;min-width:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.pair{grid-template-columns:1.25fr 1fr}strong{display:block;font-size:clamp(23px,2vw,32px);margin:8px 0}article:first-child{background:#123c50;color:white}article:first-child small{color:#d1e6eb}.green{color:#00786d}.red{color:#bd502c}.chart{display:flex;gap:3px;height:204px;margin-top:15px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;padding:6px 0;border-color:transparent;font-size:12px;min-width:0}.bar.active{background:#edf6f7}.bar div{display:flex;height:136px;align-items:end;width:70%;justify-content:center;gap:2px;margin:5px 0}.bar i{width:34%;background:#97b4cc;border-radius:4px 4px 0 0}.bar i+i{background:#099584}.line{display:grid;grid-template-columns:88px 1fr 100px 70px;gap:8px;align-items:center;margin:6px 0}.line button{padding:5px}.rail{background:#edf2f5;height:9px;border-radius:6px}.rail div{background:#26788c;height:100%;border-radius:6px}.line span{text-align:right}.note{padding:12px 15px;background:#e1efef;border-radius:8px;line-height:1.7}.scroll{overflow:auto;max-height:550px;margin-top:15px}table{border-spacing:0;white-space:nowrap;text-align:right;font-size:13px;width:100%}td,th{padding:12px;border-bottom:1px solid #e8eef2}th{position:sticky;top:0;background:#edf3f7;z-index:2}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:white;max-width:340px;white-space:normal;overflow-wrap:anywhere;min-width:170px}th:first-child{background:#edf3f7;z-index:3}tr:hover td{background:#f1faf9}.link{padding:0;color:#006c66;border:0;background:none;text-align:left;font-weight:bold}details{margin-top:16px;line-height:2}#status{color:#097568;font-weight:bold}#tip{margin-top:12px} @media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.push{margin-left:0}}@media(max-width:580px){section,article{padding:10px}.grid{gap:7px}strong{font-size:20px}.bar{font-size:10px}.line{gap:4px}td:first-child,th:first-child{min-width:128px;max-width:146px}}
+#actual{background:white;border-radius:12px;padding:14px 18px;margin-top:16px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:1px solid #dbe5eb}#actual b{font-size:20px;margin-left:10px;color:#00786d}.grid{gap:12px}#b{max-width:230px}.chart{height:225px}.bar div{height:155px}.line button{padding:6px 2px}.line{font-size:13px}#tip{line-height:1.7}.rail div{background:#148e83}.line span{white-space:nowrap}
 </style>
 <header><b>FCST</b><h1>渠道销售看板</h1><small class=push>月度经营分析　 /　 件 · 人民币元</small></header>
-<main><nav><select id=m aria-label=月份></select><select id=s aria-label=店铺></select><select id=b aria-label=系列></select><input id=q placeholder="搜索编码、颜色、尺寸"><button id=reset>重置</button><span class=push id=status></span></nav>
-<div class=grid id=cards></div><div class=note id=insight></div>
+<main><nav><select id=m aria-label=月份></select><select id=s aria-label=店铺></select><select id=b aria-label=系列></select><select id=range><option>全部货品</option><option>FCST 范围内</option><option>无预估货品</option></select><input id=q placeholder="搜索编码、颜色、尺寸"><button id=reset>重置</button><span class=push id=status></span></nav>
+<div id=actual></div><div class=grid id=cards></div><div class=note id=insight></div>
 <div class="grid pair"><section><div class=row><h2>月度趋势</h2><small><span style="color:#668aa6">■ 预估</span>　<span class=green>■ 实际</span>　* 月中</small><select class=push id=metric><option value=1>销售额 · 万元</option><option value=0>销量 · 件</option></select></div><div class=chart id=chart style="overflow:auto"></div></section>
-<section><div class=row><h2>店铺对比</h2><small class=push id=legend></small></div><div id=compare></div><small>点击店铺筛选全页，再次点击恢复全部。条形表示预估规模。</small></section></div>
+<section><div class=row><h2>店铺对比</h2><small class=push id=legend></small></div><div id=compare></div><small>点击店铺筛选全页，再次点击恢复全部。有实绩时按实际值展示，否则显示预估。</small></section></div>
 <section><div class=row><h2 id=title>达成明细</h2><div id=modes></div><button id=exp class=push>导出明细 CSV ↓</button></div><div id=tip class=muted></div><div class=scroll><table id=t></table></div></section>
 <details><summary>数据来源、达成率口径与月度更新</summary>
-<p>来源为抖音三店-FCST预估.xlsx 的摩登、轻熟、云端 FCST 页及视频号-FCST预估.xlsx 的视频号 FCST 页。预估取 H–Y，实际取 AR–AU，发货与退货量取 BB–BE，发货金额和退款金额取 BF–BI。历史实绩按表内实际列汇总，已报月份无记录的 SKU 计零。9 款无编码货品按系列、颜色和尺寸临时标识。</p>
-<p>达成率按实际合计 ÷ 全月预估合计计算，差额为实际减预估。月中数据按截止日累计。分母为零、数据缺失或截止日不一致时不计算达成率。退款金额、退货金额、退货销售额分别展示。店铺对比保留全部店铺，趋势保留全部月份，两者均跟随系列和搜索条件。</p>
-<p>每月可直接发送最新预估和销售明细。也可导出「更新底表」，每月每店每编码一行，填写月累计值及截止日期（YYYY-MM-DD）。另存为 UTF-8 CSV 放入月度更新目录，按版本日期命名，然后运行刷新看板。相同键按文件名顺序覆盖非空字段，截止日改变时须重填当期实绩，零值请填 0。新增 SKU 请补齐系列、颜色和尺寸。原始工作簿请保留在上级目录。</p><button id=base>导出当前筛选的更新底表</button></details></main>
+<p>抖音三店包括摩登（抖音ITO旗舰店）、轻熟（抖音ITO官方旗舰店）及云端（抖音ITO行李箱旗舰店）。视频号、小红书和抖音达播单列。抖音达播仅有预测，未从自营店中拆分达人实绩。</p>
+<p>原四店取各 FCST 页。小红书和抖音达播取 2026 年 12 月 25 日 V2 的“小红书-总”和“抖音达人”，2027 年 1–6 月销量取 AE–AJ，销售额取零售价乘预估量。2026 年历史数量不作为预估。</p>
+<p>2026 年 10 月沿用原表。11 月 1–15 日取历史 ERP 实际销售量、实际销售额，11 月 16 日起取各店分日净销售件数、净销售额，按店铺和日期以最新文件整日覆盖。最新实绩日期见顶部。净销含赠品和服务，负数为冲销。新增日报未提供发货及退款明细，缺值显示为 —。</p>
+<p>可比实绩为对应月、店铺、货品编号在 FCST 清单中的实际值，沿用原表新旧编码映射。达成率为可比实绩合计 ÷ 全月目标合计，差额为可比实绩减目标。零分母及缺失目标不计算达成率。选择“无预估货品”可核对差异。趋势图显示实际总额与预估，星号标记月中。店铺对比保留全部店铺。</p>
+<p>本地刷新时将新版分日 Excel 放入渠道看板下的月度更新目录，再运行刷新看板。保留历史文件，同一店铺同日以文件修改时间较晚者为准。更新底表仅供核对，已有分日数据的月份请勿重复导入月累计实绩。</p><button id=base>导出当前筛选的更新底表</button></details></main>
 <script>
-const data=/*DATA*/, $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),unique=a=>[...new Set(a)],shops=unique(data.map(r=>r[1])),months=unique(data.map(r=>r[0])).sort()
+const data=/*DATA*/, $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),unique=a=>[...new Set(a)],shops=['摩登','轻熟','云端','视频号','小红书','抖音达播'],months=unique(data.map(r=>r[0])).sort()
 function options(id,a){$(id).innerHTML=a.map(x=>'<option>'+esc(x)+'</option>').join('')}
 options('m',months);options('s',['全部店铺','抖音三店',...shops]);options('b',['全部系列',...unique(data.map(r=>r[3])).sort()])
-let mode=3,sort=1,dir=-1,rows,output
+let mode=1,sort=1,dir=-1,rows,output
 const partial=new Set(data.filter(r=>r[16]&&+r[16].slice(-2)<new Date(...r[0].split('-').map(Number),0).getDate()).map(r=>r[0]))
 const f=(v,d=2)=>v==null?'—':v.toLocaleString('zh-CN',{maximumFractionDigits:d}),pct=v=>v==null?'—':(v*100).toFixed(1)+'%',rate=(a,b)=>a!=null&&b>0?a/b:null,diff=(a,b)=>a==null||b==null?null:a-b
 function sum(a){
- let dates=unique(a.map(r=>r[16]))
- let v=Array.from({length:10},(_,i)=>!a.length||i>=2&&dates.length>1||a.some(r=>r[i+6]==null)?null:a.reduce((z,r)=>z+r[i+6],0))
- let [p,h,u,y]=v
- return [p,h,u,y,rate(u,p),rate(y,h),diff(u,p),diff(y,h),...v.slice(4)]
+ let plan=a.filter(r=>r[6]!=null||r[7]!=null)
+ function total(rows,i){
+  if(!rows.length||rows.some(r=>r[i]==null)||i>=8&&unique(rows.map(r=>r[16])).length>1)return null
+  return Math.round(rows.reduce((z,r)=>z+r[i],0)*100)/100
+ }
+ let [p,h,u,y]=[6,7,8,9].map(i=>total(plan,i))
+ return [p,h,total(a,8),total(a,9),rate(u,p),rate(y,h),diff(u,p),diff(y,h),...[10,11,12,13,14,15].map(i=>total(a,i)),u,y]
 }
 function group(a,k){let g=new Map;for(let r of a){if(!g.has(r[k]))g.set(r[k],[]);g.get(r[k]).push(r)}
 return [...g].map(([n,l])=>({n,v:sum(l),r:l[0]}))}
-const names=['FCST 销量','FCST 销售额','实际销量','实际销售额','销量达成','金额达成','销量差额','金额差额','发货销售额','退款金额','发货量','退货量','退货金额','退货销售额']
+const names=['FCST 销量','FCST 销售额','实际销量','实际销售额','销量达成','金额达成','销量差额','金额差额','发货销售额','退款金额','发货量','退货量','退货金额','退货销售额','可比销量','可比销售额']
 function choose(id,val){$(id).value=val;render()}
 function render(){
 let M=$('m').value,S=$('s').value,B=$('b').value,Q=$('q').value.trim().toLowerCase(),k=+$('metric').value
-let all=data.filter(r=>(!$('b').selectedIndex||r[3]==B)&&r.slice(2,6).join(' ').toLowerCase().includes(Q)),scope=all.filter(r=>S=='全部店铺'||S=='抖音三店'&&r[1]!='视频号'||r[1]==S)
+let all=data.filter(r=>(!$('range').selectedIndex||($('range').selectedIndex===1)==(r[6]!=null))&&(!$('b').selectedIndex||r[3]==B)&&r.slice(2,6).join(' ').toLowerCase().includes(Q)),scope=all.filter(r=>S=='全部店铺'||S=='抖音三店'&&shops.slice(0,3).includes(r[1])||r[1]==S)
 rows=scope.filter(r=>r[0]==M)
 let v=sum(rows),dates=unique(rows.map(r=>r[16])),date=dates[0],mid=date&&+date.slice(-2)<new Date(...M.split('-').map(Number),0).getDate()
-$('status').textContent=!rows.length?'无匹配记录':dates.length>1?'实绩截止日不齐':!date?'待回填实绩':mid?'截至 '+date+' · 月中':'整月实绩 '+date
-$('cards').innerHTML=[1,0,5,4].map(i=>'<article><small>'+names[i]+'</small><strong>'+ (i<2?f(v[i]):pct(v[i]))+'</strong><small>'+(names[i+2]+'　'+f(v[i+2]))+'</small></article>').join('')
+$('status').textContent=!rows.length?'当月无数据':dates.length>1?'实绩截止日不齐':!date?'待回填实绩':mid?'截至 '+date+' · 累计':'整月实绩 '+date
+$('actual').innerHTML='<div>实际销售额（元）<b>'+f(v[3])+'</b></div><div>实际销量（件）<b>'+f(v[2])+'</b></div><small>'+unique(rows.map(r=>r[1])).length+' 个渠道 · '+(M==='2026-10'?'原表实绩':date?'净销含赠品及零元项，保留负数冲销':'暂未收到实绩')+'</small>'
+$('cards').innerHTML=[1,0,5,4].map(i=>'<article><small>'+names[i]+'</small><strong>'+ (i<2?f(v[i]):pct(v[i]))+'</strong><small>'+(names[i<2?i+14:i+2]+'　'+f(v[i<2?i+14:i+2]))+'</small></article>').join('')
 let g=group(rows,3),a=g.slice().sort((x,y)=>y.v[k]-x.v[k])[0],worst=g.filter(z=>z.v[k+6]<0).sort((x,y)=>x.v[k+6]-y.v[k+6])[0],unit=k?' 元':' 件'
-$('insight').textContent=!a?'没有匹配的货品，请调整筛选。':M+'　'+S+'　｜　'+(v[k]>0?'预估'+(k?'销售额':'销量')+'最高的系列为 '+a.n+'，占 '+pct(a.v[k]/v[k])+'。':'当前无正值预估。')+(v[k+6]==null?' 实绩未齐，暂不计算整体达成率。':(mid?' 截至当日':' 本月')+(worst?'距全月目标差额最大的系列为 '+worst.n+'，尚差 '+f(-worst.v[k+6])+unit+'。':'各系列均已达到全月目标。'))
+$('insight').textContent=!a?(S==='抖音达播'&&M<'2027-01'?'抖音达播的预估从 2027 年 1 月开始。请选择 2027 年 1–6 月查看预估。':'该月无匹配的货品，请调整月份或筛选条件。'):M+'　'+S+'　｜　'+(v[k]>0?'预估'+(k?'销售额':'销量')+'最高的系列为 '+a.n+'，占 '+pct(a.v[k]/v[k])+'。':v[k]==null?'':'当前无正值预估。')+(v[k]==null?' 无对应 FCST，不计算达成率。':v[k+6]==null?' 实绩未齐，暂不计算整体达成率。':(mid?' 截至当日':' 本月')+(worst?'距全月目标差额最大的系列为 '+worst.n+'，尚差 '+f(-worst.v[k+6])+unit+'。':'各系列均已达到全月目标。'))
+if(a&&v[k]!=null)$('insight').textContent+='　达成率仅比较有预估的货品编码（含零目标），不计无预估货品。'+(S==='全部店铺'&&(M==='2026-11'||M==='2026-12')?' 小红书仅有实绩，抖音达播暂无独立实绩。':'')
 let trend=months.map(m=>sum(scope.filter(r=>r[0]==m))),max=Math.max(1,...trend.flatMap(z=>[z[k],z[k+2]]))
-$('chart').innerHTML=trend.map((z,i)=>'<button style="min-width:46px" class="bar '+(months[i]==M?'active':'')+'" title="'+months[i]+' 预估 '+f(z[k])+' 实际 '+f(z[k+2])+' 达成 '+pct(z[k+4])+'" onclick="choose(\'m\',months['+i+'])">'+(z[k]==null?'—':f(z[k]/(k?10000:1),1))+'<div>'+[z[k],z[k+2]].map(v=>'<i style="height:'+Math.max(0,v/max*100)+'%"></i>').join('')+'</div>'+months[i].slice(2).replace('-','/')+(partial.has(months[i])?'*':'')+'</button>').join('')
-let stores=shops.map(n=>sum(all.filter(r=>r[0]==M&&r[1]==n))),top=Math.max(1,...stores.map(z=>z[k]))
-$('legend').textContent=names[k]+'　 /　'+names[k+4]
-$('compare').innerHTML=stores.map((z,i)=>'<div class=line><button class="'+(S==shops[i]?'on':'')+'" onclick="choose(\'s\',shops['+i+']==$(\'s\').value?\'全部店铺\':shops['+i+'])">'+shops[i]+'</button><div class=rail><div style="width:'+z[k]/top*100+'%"></div></div><span>'+f(z[k],0)+'</span><span class=green>'+pct(z[k+4])+'</span></div>').join('')
+$('chart').innerHTML=trend.map((z,i)=>'<button style="min-width:46px" class="bar '+(months[i]==M?'active':'')+'" title="'+months[i]+' 预估 '+f(z[k])+' 实际 '+f(z[k+2])+' 达成 '+pct(z[k+4])+'" onclick="choose(\'m\',months['+i+'])">'+(z[k]==null?(z[k+2]==null?'—':f(z[k+2]/(k?10000:1),1)):f(z[k]/(k?10000:1),1))+'<div>'+[z[k],z[k+2]].map(v=>'<i style="height:'+Math.max(0,v/max*100)+'%"></i>').join('')+'</div>'+months[i].slice(2).replace('-','/')+(partial.has(months[i])?'*':'')+'</button>').join('')
+let stores=shops.map(n=>sum(all.filter(r=>r[0]==M&&r[1]==n))),col=stores.some(z=>z[k+2]!=null)?k+2:k,top=Math.max(1,...stores.map(z=>z[col]))
+$('legend').textContent=(stores.some(z=>z[k+2]!=null)?names[k+2]:names[k])+'　 /　'+names[k+4]
+$('compare').innerHTML=stores.map((z,i)=>'<div class=line><button class="'+(S==shops[i]?'on':'')+'" onclick="choose(\'s\',shops['+i+']==$(\'s\').value?\'全部店铺\':shops['+i+'])">'+shops[i]+'</button><div class=rail><div style="width:'+Math.max(0,z[col]/top*100)+'%"></div></div><span>'+f(z[col],0)+'</span><span class=green>'+pct(z[k+4])+'</span></div>').join('')
 $('modes').innerHTML=[[1,'店铺'],[3,'系列'],[2,'SKU']].map(([i,n])=>'<button class="'+(mode==i?'on':'')+'" onclick="mode='+i+';render()">'+n+'</button>').join(' ')
-let list=group(rows,mode).sort((a,b)=>a.v[sort]==null?1:b.v[sort]==null?-1:dir*(a.v[sort]-b.v[sort]))
+let list=group(rows,mode).sort((a,b)=>a.v[sort]==null&&b.v[sort]==null?0:a.v[sort]==null?1:b.v[sort]==null?-1:dir*(a.v[sort]-b.v[sort]))
 $('tip').textContent=list.length+' 项　·　'+(mode==2?'相同编码跨所选店铺汇总':'点击名称查看'+(mode==1?'系列':' SKU'))+'　·　点击表头排序，向右滚动查看发货及退货'
-let order=[1,3,5,7,0,2,4,6,8,12,13,9,10,11],label=mode==1?'店铺':mode==3?'货品系列':'货品编码'
+let order=[3,1,15,5,7,2,0,14,4,6,8,12,13,9,10,11],label=mode==1?'店铺':mode==3?'货品系列':'货品编码'
 output=[[label,...(mode==2?['系列','颜色','尺寸']:[]),...order.map(i=>names[i])]]
 $('t').innerHTML='<thead><tr><th>'+label+'</th>'+order.map(i=>'<th onclick="dir=sort=='+i+'?-dir:-1;sort='+i+';render()">'+names[i]+(i==sort?(dir>0?' ↑':' ↓'):'')+'</th>').join('')+'</tr></thead><tbody>'+list.map(({n,v,r},j)=>{
 output.push([n,...(mode==2?r.slice(3,6):[]),...order.map(i=>i==4||i==5?pct(v[i]):v[i]==null?'':+v[i].toFixed(2))])
@@ -56,7 +64,7 @@ document.querySelectorAll('.link').forEach(el=>el.onclick=()=>{let id=mode==1?'s
 function download(a,name){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+a.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));link.download=$('m').value+'-'+$('s').value+name+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
 $('exp').onclick=()=>download(output,'-'+$('b').value+output[0][0])
 $('base').onclick=()=>download(['月份 店铺 货品编码 系列 颜色 尺寸 FCST销量 FCST销售额 实际销量 实际销售额 发货销售额 退款金额 发货量 退货量 退货金额 退货销售额 截止日期'.split(' '),...rows],'更新底表')
-for(let id of ['m','s','b','metric','q'])$(id).oninput=render
-$('reset').onclick=()=>{for(let id of ['s','b','metric'])$(id).selectedIndex=0;$('q').value='';mode=3;sort=1;dir=-1;choose('m','2026-12')}
+for(let id of ['m','s','b','metric','q','range'])$(id).oninput=render
+$('reset').onclick=()=>{for(let id of ['s','b','metric','range'])$(id).selectedIndex=0;$('q').value='';mode=1;sort=1;dir=-1;choose('m','2026-12')}
 $('reset').click()
 </script></html>
